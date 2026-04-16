@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  :root {
+    --color-text-primary: #f0f0f0;
+    --color-text-secondary: #a0aec0;
+    --color-text-tertiary: #718096;
+    --color-background-primary: #1e2a3a;
+    --color-background-secondary: #172030;
+    --color-border-tertiary: #2d3f55;
+    --border-radius-md: 6px;
+    --border-radius-lg: 10px;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  body {
+    background: #111a27;
+    padding: 32px;
+    font-family: var(--font-sans);
+  }
+</style>
+<style>
+  :root {
+    --nav-w: 220px;
+    --header-h: 56px;
+    --brand: #1a3a5c;
+    --brand-light: #e8f0fa;
+    --accent: #2563b8;
+    --accent-light: #dbeafe;
+    --muted: var(--color-text-secondary);
+    --border: var(--color-border-tertiary);
+    --surface: var(--color-background-primary);
+    --surface2: var(--color-background-secondary);
+    --radius: var(--border-radius-md);
+    --radius-lg: var(--border-radius-lg);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body-wrap { display: block; font-family: var(--font-sans); }
+
+  .screen-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 2rem 0 0.5rem;
+    padding: 0 0.25rem;
+  }
+
+  .screen-label:first-of-type { margin-top: 0.5rem; }
+
+  /* ─── CHROME WRAPPER ─── */
+  .chrome {
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--surface2);
+  }
+
+  .chrome-bar {
+    height: 28px;
+    background: var(--surface2);
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .url-bar {
+    flex: 1;
+    height: 16px;
+    background: var(--surface);
+    border-radius: 4px;
+    border: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    font-size: 10px;
+    color: var(--muted);
+    margin: 0 16px;
+  }
+
+  /* ─── APP SHELL ─── */
+  .app-shell {
+    display: flex;
+    height: 540px;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    width: var(--nav-w);
+    background: #0f2540;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .sidebar-brand {
+    padding: 16px 16px 12px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+  }
+
+  .brand-logo {
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.06em;
+  }
+
+  .brand-sub {
+    font-size: 9px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .nav-section {
+    padding: 12px 8px 0;
+    flex: 1;
+  }
+
+  .nav-section-label {
+    font-size: 9px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0 8px;
+    margin-bottom: 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    cursor: pointer;
+    margin-bottom: 2px;
+    transition: background 0.15s;
+  }
+
+  .nav-item:hover { background: rgba(255,255,255,0.07); }
+
+  .nav-item.active {
+    background: rgba(37,99,184,0.4);
+    color: #fff;
+  }
+
+  .nav-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    opacity: 0.7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-item.active .nav-icon { opacity: 1; }
+
+  .nav-badge {
+    margin-left: auto;
+    background: #e24b4a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 1px 5px;
+    min-width: 16px;
+    text-align: center;
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 0.5px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(37,99,184,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 500;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .user-info { flex: 1; overflow: hidden; }
+  .user-name { font-size: 11px; color: rgba(255,255,255,0.85); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-role { font-size: 9px; color: rgba(255,255,255,0.4); }
+
+  /* ─── MAIN CONTENT ─── */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface2);
+  }
+
+  .topbar {
+    height: var(--header-h);
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .topbar-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    flex: 1;
+  }
+
+  .topbar-action {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+    font-size: 11px;
+    color: var(--color-text-primary);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .topbar-action.primary {
+    background: #1a3a5c;
+    color: #fff;
+    border-color: #1a3a5c;
+  }
+
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+  }
+
+  /* ─── STAT CARDS ─── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px;
+  }
+
+  .stat-label { font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+  .stat-value { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .stat-delta { font-size: 10px; margin-top: 2px; }
+  .delta-up { color: #3B6D11; }
+  .delta-warn { color: #854F0B; }
+
+  /* ─── CONTENT GRID ─── */
+  .content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 10px 14px;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-title { font-size: 12px; font-weight: 500; color: var(--color-text-primary); }
+  .card-link { font-size: 10px; color: #2563b8; cursor: pointer; }
+
+  /* ─── TABLE ─── */
+  .mini-table { width: 100%; }
+  .mini-table th {
+    font-size: 9px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 14px;
+    text-align: left;
+    background: var(--surface2);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .mini-table td {
+    padding: 8px 14px;
+    font-size: 11px;
+    color: var(--color-text-primary);
+    border-bottom: 0.5px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .mini-table tr:last-child td { border-bottom: none; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 8px;
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .badge-pending { background: #FAEEDA; color: #854F0B; }
+  .badge-active  { background: #EAF3DE; color: #3B6D11; }
+  .badge-resolved{ background: #E1F5EE; color: #0F6E56; }
+  .badge-closed  { background: #F1EFE8; color: #5F5E5A; }
+  .badge-new     { background: #dbeafe; color: #185FA5; }
+
+  /* ─── ACTIVITY FEED ─── */
+  .feed-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 14px;
+    border-bottom: 0.5px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .feed-item:last-child { border-bottom: none; }
+
+  .feed-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .feed-body { flex: 1; }
+  .feed-text { font-size: 11px; color: var(--color-text-primary); }
+  .feed-time { font-size: 9px; color: var(--muted); margin-top: 2px; }
+
+  /* ─── SECTION LABEL FOR SCREENS ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 1.5rem 0 0.75rem;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  .divider-text {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ─── FORM ELEMENTS ─── */
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .form-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-label { font-size: 10px; font-weight: 500; color: var(--muted); }
+
+  .form-input {
+    height: 30px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 0 10px;
+    font-size: 11px;
+    color: var(--color-text-primary);
+    width: 100%;
+  }
+
+  .form-textarea {
+    height: 64px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 8px 10px;
+    font-size: 11px;
+    color: var(--color-text-primary);
+    width: 100%;
+    resize: none;
+  }
+
+  .form-select {
+    height: 30px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 0 10px;
+    font-size: 11px;
+    color: var(--color-text-primary);
+    width: 100%;
+  }
+
+  .input-placeholder {
+    height: 30px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+  }
+
+  /* ─── CASE DETAIL ─── */
+  .case-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .meta-item {
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+  }
+
+  .meta-label { font-size: 9px; color: var(--muted); margin-bottom: 2px; }
+  .meta-value { font-size: 11px; font-weight: 500; color: var(--color-text-primary); }
+
+  /* ─── AI CHIP ─── */
+  .ai-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #EEEDFE;
+    color: #3C3489;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 500;
+    border: 0.5px solid #AFA9EC;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline { padding: 14px; }
+
+  .tl-item {
+    display: flex;
+    gap: 10px;
+    padding-bottom: 12px;
+    position: relative;
+  }
+
+  .tl-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 12px;
+    bottom: 0;
+    width: 0.5px;
+    background: var(--border);
+  }
+
+  .tl-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 0.5px solid var(--border);
+    background: var(--surface);
+    flex-shrink: 0;
+    margin-top: 2px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tl-dot.filled { background: #1a3a5c; border-color: #1a3a5c; }
+  .tl-body { flex: 1; }
+  .tl-text { font-size: 11px; color: var(--color-text-primary); }
+  .tl-time { font-size: 9px; color: var(--muted); }
+
+  /* ─── ANNOUNCEMENT PREVIEW ─── */
+  .announce-preview {
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface2);
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .announce-chip {
+    display: inline-flex;
+    align-items: center;
+    background: var(--accent-light);
+    color: #185FA5;
+    font-size: 9px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+
+  /* ─── LOGIN SCREEN ─── */
+  .login-shell {
+    height: 540px;
+    background: #0a1e35;
+    display: flex;
+  }
+
+  .login-brand-panel {
+    width: 45%;
+    background: linear-gradient(160deg, #0f2540 0%, #1a3a5c 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+    border-right: 0.5px solid rgba(255,255,255,0.06);
+  }
+
+  .login-content-panel {
+    flex: 1;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 48px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .login-content-panel { background: #1a1a1a; }
+    .login-field { background: #2a2a2a !important; color: #ddd !important; border-color: rgba(255,255,255,0.12) !important; }
+    .login-btn-primary { background: #2563b8 !important; }
+    .badge-pending { background: #3d2f10; color: #FAC775; }
+    .badge-active  { background: #173404; color: #97C459; }
+    .badge-resolved{ background: #04342C; color: #5DCAA5; }
+    .badge-closed  { background: #2C2C2A; color: #B4B2A9; }
+    .badge-new     { background: #042C53; color: #85B7EB; }
+    .ai-chip       { background: #26215C; color: #CECBF6; border-color: #534AB7; }
+    .announce-chip { background: #042C53; color: #85B7EB; }
+  }
+
+  .login-field {
+    width: 100%;
+    height: 38px;
+    border: 0.5px solid #d1d5db;
+    border-radius: 6px;
+    background: #f9fafb;
+    padding: 0 12px;
+    font-size: 12px;
+    color: #111;
+    margin-top: 4px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .login-label { font-size: 11px; font-weight: 500; color: #374151; }
+
+  @media (prefers-color-scheme: dark) {
+    .login-label { color: #bbb; }
+  }
+
+  .login-btn-primary {
+    width: 100%;
+    height: 38px;
+    background: #1a3a5c;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  .login-forgot {
+    text-align: center;
+    font-size: 10px;
+    color: #6b7280;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .login-forgot { color: #888; }
+  }
+
+  /* Scrollbar */
+  .content::-webkit-scrollbar { width: 4px; }
+  .content::-webkit-scrollbar-track { background: transparent; }
+  .content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+
+<h2 class="sr-only" style="position:absolute;left:-9999px">B.E.T.I.N.A. Officials Desktop Wireframe — 7 screens covering Login, Dashboard, Blotter Management, Peace and Order, Community Engagement, Announcements, and Settings</h2>
+
+<!-- ── SCREEN 1: LOGIN ── -->
+<div class="screen-label">Screen 1 — Official login</div>
+<div class="chrome">
+  <div class="chrome-bar">
+    <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+    <div class="url-bar">betina.gov.ph/login</div>
+  </div>
+  <div class="login-shell">
+    <div class="login-brand-panel">
+      <div style="font-size:13px;font-weight:500;color:rgba(255,255,255,0.4);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">Republic of the Philippines</div>
+      <div style="font-size:28px;font-weight:500;color:#fff;letter-spacing:0.08em;margin-bottom:6px">B.E.T.I.N.A.</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.45);line-height:1.6;max-width:220px">Barangay Enhanced Technology for Information, Networking, and Administration</div>
+      <div style="margin-top:32px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:rgba(255,255,255,0.55)">
+          <div style="width:6px;height:6px;border-radius:50%;background:#5DCAA5;flex-shrink:0"></div>
+          Secure official access
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:rgba(255,255,255,0.55)">
+          <div style="width:6px;height:6px;border-radius:50%;background:#5DCAA5;flex-shrink:0"></div>
+          Role-based permissions
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:rgba(255,255,255,0.55)">
+          <div style="width:6px;height:6px;border-radius:50%;background:#5DCAA5;flex-shrink:0"></div>
+          AI-assisted case classification
+        </div>
+      </div>
+    </div>
+    <div class="login-content-panel">
+      <div style="font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px">Official sign-in</div>
+      <div style="font-size:11px;color:#6b7280;margin-bottom:24px">Enter your credentials to access the admin panel</div>
+      <div>
+        <label class="login-label">Username / Email</label>
+        <div class="login-field" style="display:flex;align-items:center"><span style="font-size:11px;color:#9ca3af">juan.dela.cruz@brgy.gov.ph</span></div>
+        <label class="login-label">Password</label>
+        <div class="login-field" style="display:flex;align-items:center"><span style="font-size:14px;color:#9ca3af;letter-spacing:3px">••••••••</span></div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:16px">
+          <div style="width:12px;height:12px;border:0.5px solid #d1d5db;border-radius:3px;background:#f9fafb"></div>
+          <span style="font-size:10px;color:#6b7280">Remember me on this device</span>
+        </div>
+        <button class="login-btn-primary">Log in</button>
+        <div class="login-forgot">Forgot password?</div>
+      </div>
+      <div style="margin-top:24px;padding-top:16px;border-top:0.5px solid #e5e7eb;font-size:9px;color:#9ca3af;text-align:center">
+        Access restricted to authorized barangay personnel only
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCREEN 2: DASHBOARD ── -->
+<div class="divider"><div class="divider-line"></div><div class="divider-text">Screen 2 — Dashboard overview</div><div class="divider-line"></div></div>
+<div class="chrome">
+  <div class="chrome-bar">
+    <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+    <div class="url-bar">betina.gov.ph/dashboard</div>
+  </div>
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">B.E.T.I.N.A.</div>
+        <div class="brand-sub">Officials Panel</div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Main</div>
+        <div class="nav-item active">
+          <div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/></svg></div>
+          Dashboard
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 3h10M2 7h10M2 11h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+          Blotter management
+          <span class="nav-badge">7</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1a6 6 0 100 12A6 6 0 007 1z" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+          Peace and order
+          <span class="nav-badge">3</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L8.8 5.2l4.2.6-3 3 .7 4.2L7 11l-3.7 2 .7-4.2-3-3 4.2-.6L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+          Community engagement
+          <span class="nav-badge">5</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10v8H2z" stroke="currentColor" stroke-width="1.2" rx="1"/><path d="M4 10v2h6v-2" stroke="currentColor" stroke-width="1.2"/></svg></div>
+          Announcements
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+          Settings
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="avatar">JD</div>
+        <div class="user-info">
+          <div class="user-name">Juan Dela Cruz</div>
+          <div class="user-role">Barangay Admin</div>
+        </div>
+      </div>
+    </div>
+    <!-- MAIN -->
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title">Dashboard overview</div>
+        <div style="font-size:10px;color:var(--muted)">Thursday, April 16, 2026</div>
+        <div class="topbar-action"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg> New blotter</div>
+      </div>
+      <div class="content">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label">Pending blotter entries</div>
+            <div class="stat-value">7</div>
+            <div class="stat-delta delta-warn">↑ 2 since yesterday</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active cases</div>
+            <div class="stat-value">3</div>
+            <div class="stat-delta delta-up">↓ 1 resolved today</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Unread feedback</div>
+            <div class="stat-value">5</div>
+            <div class="stat-delta delta-warn">↑ 3 new</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Published announcements</div>
+            <div class="stat-value">12</div>
+            <div class="stat-delta" style="color:var(--muted)">This month</div>
+          </div>
+        </div>
+        <div class="content-grid">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Recent blotter entries</span>
+              <span class="card-link">View all →</span>
+            </div>
+            <table class="mini-table">
+              <thead><tr><th>Blotter no.</th><th>Complainant</th><th>Incident type</th><th>Filed</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td style="font-family:var(--font-mono);font-size:10px">BLT-2026-041</td><td>Maria Santos</td><td>Noise complaint</td><td>Today 09:12</td><td><span class="badge badge-pending">Pending</span></td></tr>
+                <tr><td style="font-family:var(--font-mono);font-size:10px">BLT-2026-040</td><td>Ramon Reyes</td><td>Property dispute</td><td>Today 08:44</td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td style="font-family:var(--font-mono);font-size:10px">BLT-2026-039</td><td>Elena Flores</td><td>Minor altercation</td><td>Yesterday</td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td style="font-family:var(--font-mono);font-size:10px">BLT-2026-038</td><td>Pedro Cruz</td><td>Theft report</td><td>Yesterday</td><td><span class="badge badge-resolved">Resolved</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Recent activity</span></div>
+            <div class="feed-item">
+              <div class="feed-dot" style="background:#2563b8"></div>
+              <div class="feed-body"><div class="feed-text">New blotter BLT-2026-041 filed</div><div class="feed-time">9:12 AM — Juan Dela Cruz</div></div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot" style="background:#3B6D11"></div>
+              <div class="feed-body"><div class="feed-text">Case BLT-2026-038 marked resolved</div><div class="feed-time">8:55 AM — Officer Bautista</div></div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot" style="background:#854F0B"></div>
+              <div class="feed-body"><div class="feed-text">Feedback from resident submitted</div><div class="feed-time">8:30 AM — Anonymous</div></div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot" style="background:#2563b8"></div>
+              <div class="feed-body"><div class="feed-text">Announcement published to residents</div><div class="feed-time">Yesterday 4:00 PM</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCREEN 3: BLOTTER MANAGEMENT ── -->
+<div class="divider"><div class="divider-line"></div><div class="divider-text">Screen 3a — Blotter management (list view)</div><div class="divider-line"></div></div>
+<div class="chrome">
+  <div class="chrome-bar">
+    <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+    <div class="url-bar">betina.gov.ph/blotter</div>
+  </div>
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div class="brand-logo">B.E.T.I.N.A.</div><div class="brand-sub">Officials Panel</div></div>
+      <div class="nav-section">
+        <div class="nav-section-label">Main</div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/></svg></div>
+          Dashboard</div>
+        <div class="nav-item active">
+          <div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 3h10M2 7h10M2 11h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+          Blotter management<span class="nav-badge">7</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1a6 6 0 100 12A6 6 0 007 1z" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Peace and order<span class="nav-badge">3</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L8.8 5.2l4.2.6-3 3 .7 4.2L7 11l-3.7 2 .7-4.2-3-3 4.2-.6L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></div>Community engagement<span class="nav-badge">5</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10v8H2z" stroke="currentColor" stroke-width="1.2" rx="1"/><path d="M4 10v2h6v-2" stroke="currentColor" stroke-width="1.2"/></svg></div>Announcements</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Settings</div>
+      </div>
+      <div class="sidebar-footer"><div class="avatar">JD</div><div class="user-info"><div class="user-name">Juan Dela Cruz</div><div class="user-role">Barangay Admin</div></div></div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title">Blotter management</div>
+        <div style="height:28px;background:var(--surface2);border:0.5px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;padding:0 10px;gap:6px;font-size:11px;color:var(--muted);width:180px">
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="4.5" cy="4.5" r="3.5" stroke="currentColor" stroke-width="1.2"/><path d="M7.5 7.5l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Search blotter...
+        </div>
+        <div class="topbar-action" style="gap:4px">All status ▾</div>
+        <div class="topbar-action primary"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1v9M1 5.5h9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg> New blotter entry</div>
+      </div>
+      <div class="content">
+        <div class="card">
+          <table class="mini-table" style="width:100%">
+            <thead><tr><th style="width:30px"><div style="width:12px;height:12px;border:0.5px solid var(--border);border-radius:3px"></div></th><th>Blotter no.</th><th>Complainant</th><th>Respondent</th><th>Incident type</th><th>AI category</th><th>Filed on</th><th>Officer</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr style="background:var(--surface2)">
+                <td><div style="width:12px;height:12px;border:0.5px solid #2563b8;border-radius:3px;background:#dbeafe"></div></td>
+                <td style="font-family:var(--font-mono);font-size:10px">BLT-2026-041</td><td>Maria Santos</td><td>Bgy. Resident</td><td>Noise complaint</td>
+                <td><span class="ai-chip"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M4.5 1L6 3.5H8L6.2 5.2l.7 2.3L4.5 6.2 2.6 7.5l.7-2.3L1 3.5h2L4.5 1z" fill="#534AB7"/></svg> Noise/disturbance</span></td>
+                <td>Apr 16, 09:12</td><td style="color:var(--muted)">Unassigned</td><td><span class="badge badge-pending">Pending</span></td>
+                <td><span style="font-size:10px;color:#2563b8;cursor:pointer">View →</span></td>
+              </tr>
+              <tr>
+                <td><div style="width:12px;height:12px;border:0.5px solid var(--border);border-radius:3px"></div></td>
+                <td style="font-family:var(--font-mono);font-size:10px">BLT-2026-040</td><td>Ramon Reyes</td><td>Lito Garcia</td><td>Property dispute</td>
+                <td><span class="ai-chip"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M4.5 1L6 3.5H8L6.2 5.2l.7 2.3L4.5 6.2 2.6 7.5l.7-2.3L1 3.5h2L4.5 1z" fill="#534AB7"/></svg> Civil/property</span></td>
+                <td>Apr 16, 08:44</td><td>Ofc. Bautista</td><td><span class="badge badge-active">Active</span></td>
+                <td><span style="font-size:10px;color:#2563b8;cursor:pointer">View →</span></td>
+              </tr>
+              <tr style="background:var(--surface2)">
+                <td><div style="width:12px;height:12px;border:0.5px solid var(--border);border-radius:3px"></div></td>
+                <td style="font-family:var(--font-mono);font-size:10px">BLT-2026-039</td><td>Elena Flores</td><td>Unknown</td><td>Minor altercation</td>
+                <td><span class="ai-chip"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M4.5 1L6 3.5H8L6.2 5.2l.7 2.3L4.5 6.2 2.6 7.5l.7-2.3L1 3.5h2L4.5 1z" fill="#534AB7"/></svg> Physical altercation</span></td>
+                <td>Apr 15</td><td>Ofc. Reyes</td><td><span class="badge badge-active">Active</span></td>
+                <td><span style="font-size:10px;color:#2563b8;cursor:pointer">View →</span></td>
+              </tr>
+              <tr>
+                <td><div style="width:12px;height:12px;border:0.5px solid var(--border);border-radius:3px"></div></td>
+                <td style="font-family:var(--font-mono);font-size:10px">BLT-2026-038</td><td>Pedro Cruz</td><td>N/A</td><td>Theft report</td>
+                <td><span class="ai-chip"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M4.5 1L6 3.5H8L6.2 5.2l.7 2.3L4.5 6.2 2.6 7.5l.7-2.3L1 3.5h2L4.5 1z" fill="#534AB7"/></svg> Theft/property crime</span></td>
+                <td>Apr 15</td><td>Ofc. Bautista</td><td><span class="badge badge-resolved">Resolved</span></td>
+                <td><span style="font-size:10px;color:#2563b8;cursor:pointer">View →</span></td>
+              </tr>
+              <tr style="background:var(--surface2)">
+                <td><div style="width:12px;height:12px;border:0.5px solid var(--border);border-radius:3px"></div></td>
+                <td style="font-family:var(--font-mono);font-size:10px">BLT-2026-037</td><td>Josefa Lim</td><td>Bgy. Resident</td><td>Domestic dispute</td>
+                <td><span class="ai-chip"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M4.5 1L6 3.5H8L6.2 5.2l.7 2.3L4.5 6.2 2.6 7.5l.7-2.3L1 3.5h2L4.5 1z" fill="#534AB7"/></svg> Domestic/family</span></td>
+                <td>Apr 14</td><td>Ofc. Reyes</td><td><span class="badge badge-closed">Closed</span></td>
+                <td><span style="font-size:10px;color:#2563b8;cursor:pointer">View →</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCREEN 3B: BLOTTER DETAIL ── -->
+<div class="divider"><div class="divider-line"></div><div class="divider-text">Screen 3b — Blotter detail view</div><div class="divider-line"></div></div>
+<div class="chrome">
+  <div class="chrome-bar">
+    <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+    <div class="url-bar">betina.gov.ph/blotter/BLT-2026-041</div>
+  </div>
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div class="brand-logo">B.E.T.I.N.A.</div><div class="brand-sub">Officials Panel</div></div>
+      <div class="nav-section">
+        <div class="nav-section-label">Main</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/></svg></div>Dashboard</div>
+        <div class="nav-item active"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 3h10M2 7h10M2 11h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Blotter management<span class="nav-badge">7</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1a6 6 0 100 12A6 6 0 007 1z" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Peace and order<span class="nav-badge">3</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L8.8 5.2l4.2.6-3 3 .7 4.2L7 11l-3.7 2 .7-4.2-3-3 4.2-.6L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></div>Community engagement<span class="nav-badge">5</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10v8H2z" stroke="currentColor" stroke-width="1.2" rx="1"/><path d="M4 10v2h6v-2" stroke="currentColor" stroke-width="1.2"/></svg></div>Announcements</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Settings</div>
+      </div>
+      <div class="sidebar-footer"><div class="avatar">JD</div><div class="user-info"><div class="user-name">Juan Dela Cruz</div><div class="user-role">Barangay Admin</div></div></div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <span style="font-size:11px;color:var(--muted);cursor:pointer">← Blotter list</span>
+        <div class="topbar-title" style="font-size:13px">BLT-2026-041 — Noise complaint</div>
+        <span class="badge badge-pending" style="font-size:10px;padding:3px 10px">Pending</span>
+        <div class="topbar-action">Print record</div>
+        <div class="topbar-action primary">Update status</div>
+      </div>
+      <div class="content">
+        <div class="case-meta-grid">
+          <div class="meta-item"><div class="meta-label">Blotter number</div><div class="meta-value" style="font-family:var(--font-mono)">BLT-2026-041</div></div>
+          <div class="meta-item"><div class="meta-label">Filed on</div><div class="meta-value">April 16, 2026 — 9:12 AM</div></div>
+          <div class="meta-item"><div class="meta-label">AI-classified category</div><div class="meta-value" style="display:flex;align-items:center;gap:6px"><span class="ai-chip"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M4.5 1L6 3.5H8L6.2 5.2l.7 2.3L4.5 6.2 2.6 7.5l.7-2.3L1 3.5h2L4.5 1z" fill="#534AB7"/></svg> Noise / disturbance</span></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px">
+          <div>
+            <div class="card" style="margin-bottom:12px">
+              <div class="card-header"><span class="card-title">Incident details</span></div>
+              <div style="padding:14px">
+                <div class="form-row">
+                  <div class="form-group"><div class="form-label">Complainant</div><div class="input-placeholder">Maria Santos</div></div>
+                  <div class="form-group"><div class="form-label">Respondent</div><div class="input-placeholder">Barangay resident (neighbor)</div></div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><div class="form-label">Incident date & time</div><div class="input-placeholder">April 16, 2026 — 8:45 AM</div></div>
+                  <div class="form-group"><div class="form-label">Location</div><div class="input-placeholder">123 Sampaguita St., Brgy. BETINA</div></div>
+                </div>
+                <div class="form-group" style="margin-bottom:0">
+                  <div class="form-label">Incident narrative</div>
+                  <div style="border:0.5px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:10px 12px;font-size:11px;color:var(--color-text-primary);line-height:1.6">
+                    Complainant reports excessive noise from neighboring household between 8:00–9:00 AM involving loud music and shouting that disturbed residents in the area. Complainant requests mediation.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">Official actions</span></div>
+              <div style="padding:14px;display:flex;gap:10px;flex-wrap:wrap">
+                <div style="flex:1;min-width:140px;border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:12px;display:flex;flex-direction:column;gap:6px">
+                  <div style="font-size:10px;color:var(--muted)">Assign officer</div>
+                  <div class="form-select" style="background:var(--surface2);color:var(--color-text-primary);font-size:11px;height:28px;display:flex;align-items:center;padding:0 8px">Select officer ▾</div>
+                  <div class="topbar-action" style="width:100%;justify-content:center;font-size:10px;height:26px">Assign</div>
+                </div>
+                <div style="flex:1;min-width:140px;border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:12px;display:flex;flex-direction:column;gap:6px">
+                  <div style="font-size:10px;color:var(--muted)">Schedule mediation</div>
+                  <div class="input-placeholder" style="height:28px;font-size:11px">Pick date & time</div>
+                  <div class="topbar-action" style="width:100%;justify-content:center;font-size:10px;height:26px">Schedule</div>
+                </div>
+                <div style="flex:1;min-width:140px;border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:12px;display:flex;flex-direction:column;gap:6px">
+                  <div style="font-size:10px;color:var(--muted)">Update status</div>
+                  <div class="form-select" style="background:var(--surface2);color:var(--color-text-primary);font-size:11px;height:28px;display:flex;align-items:center;padding:0 8px">Pending ▾</div>
+                  <div class="topbar-action primary" style="width:100%;justify-content:center;font-size:10px;height:26px">Save</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Timeline -->
+          <div class="card">
+            <div class="card-header"><span class="card-title">Case timeline</span></div>
+            <div class="timeline">
+              <div class="tl-item"><div class="tl-dot filled"></div><div class="tl-body"><div class="tl-text">Blotter entry filed</div><div class="tl-time">Apr 16 — 9:12 AM · Juan Dela Cruz</div></div></div>
+              <div class="tl-item"><div class="tl-dot filled"></div><div class="tl-body"><div class="tl-text">AI classification completed</div><div class="tl-time">Apr 16 — 9:12 AM · System</div></div></div>
+              <div class="tl-item"><div class="tl-dot filled"></div><div class="tl-body"><div class="tl-text">Blotter number BLT-2026-041 generated</div><div class="tl-time">Apr 16 — 9:12 AM · System</div></div></div>
+              <div class="tl-item"><div class="tl-dot"></div><div class="tl-body" style="color:var(--muted)"><div class="tl-text" style="color:var(--muted)">Pending: officer assignment</div></div></div>
+              <div class="tl-item"><div class="tl-dot"></div><div class="tl-body" style="color:var(--muted)"><div class="tl-text" style="color:var(--muted)">Pending: mediation scheduling</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCREEN 4: PEACE AND ORDER ── -->
+<div class="divider"><div class="divider-line"></div><div class="divider-text">Screen 4 — Peace and order</div><div class="divider-line"></div></div>
+<div class="chrome">
+  <div class="chrome-bar">
+    <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+    <div class="url-bar">betina.gov.ph/peace-and-order</div>
+  </div>
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div class="brand-logo">B.E.T.I.N.A.</div><div class="brand-sub">Officials Panel</div></div>
+      <div class="nav-section">
+        <div class="nav-section-label">Main</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/></svg></div>Dashboard</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 3h10M2 7h10M2 11h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Blotter management<span class="nav-badge">7</span></div>
+        <div class="nav-item active"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1a6 6 0 100 12A6 6 0 007 1z" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Peace and order<span class="nav-badge">3</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L8.8 5.2l4.2.6-3 3 .7 4.2L7 11l-3.7 2 .7-4.2-3-3 4.2-.6L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></div>Community engagement<span class="nav-badge">5</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10v8H2z" stroke="currentColor" stroke-width="1.2" rx="1"/><path d="M4 10v2h6v-2" stroke="currentColor" stroke-width="1.2"/></svg></div>Announcements</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Settings</div>
+      </div>
+      <div class="sidebar-footer"><div class="avatar">JD</div><div class="user-info"><div class="user-name">Juan Dela Cruz</div><div class="user-role">Barangay Admin</div></div></div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title">Peace and order — Active cases</div>
+        <div style="height:28px;background:var(--surface2);border:0.5px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;padding:0 10px;gap:6px;font-size:11px;color:var(--muted);width:180px"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="4.5" cy="4.5" r="3.5" stroke="currentColor" stroke-width="1.2"/><path d="M7.5 7.5l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Search cases...</div>
+        <div class="topbar-action">All officers ▾</div>
+      </div>
+      <div class="content">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px">
+          <!-- Case card 1 -->
+          <div class="card">
+            <div style="padding:14px">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+                <span class="badge badge-active">Active</span>
+                <span style="font-size:9px;font-family:var(--font-mono);color:var(--muted)">BLT-2026-040</span>
+              </div>
+              <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px">Property dispute</div>
+              <div style="font-size:10px;color:var(--muted);margin-bottom:10px">Ramon Reyes vs. Lito Garcia</div>
+              <div class="meta-item" style="margin-bottom:8px">
+                <div class="meta-label">Assigned officer</div>
+                <div class="meta-value">Ofc. Bautista</div>
+              </div>
+              <div class="meta-item" style="margin-bottom:10px">
+                <div class="meta-label">Hearing scheduled</div>
+                <div class="meta-value">Apr 20, 2026 — 10:00 AM</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <div class="topbar-action" style="flex:1;justify-content:center;font-size:10px;height:26px">Track case</div>
+                <div class="topbar-action primary" style="flex:1;justify-content:center;font-size:10px;height:26px">Mark resolved</div>
+              </div>
+            </div>
+          </div>
+          <!-- Case card 2 -->
+          <div class="card">
+            <div style="padding:14px">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+                <span class="badge badge-active">Active</span>
+                <span style="font-size:9px;font-family:var(--font-mono);color:var(--muted)">BLT-2026-039</span>
+              </div>
+              <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px">Minor altercation</div>
+              <div style="font-size:10px;color:var(--muted);margin-bottom:10px">Elena Flores — unknown suspect</div>
+              <div class="meta-item" style="margin-bottom:8px">
+                <div class="meta-label">Assigned officer</div>
+                <div class="meta-value">Ofc. Reyes</div>
+              </div>
+              <div class="meta-item" style="margin-bottom:10px">
+                <div class="meta-label">Hearing scheduled</div>
+                <div class="meta-value" style="color:var(--muted)">Not yet scheduled</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <div class="topbar-action" style="flex:1;justify-content:center;font-size:10px;height:26px">Track case</div>
+                <div class="topbar-action" style="flex:1;justify-content:center;font-size:10px;height:26px">Schedule hearing</div>
+              </div>
+            </div>
+          </div>
+          <!-- Case card 3 -->
+          <div class="card">
+            <div style="padding:14px">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+                <span class="badge badge-pending">Pending</span>
+                <span style="font-size:9px;font-family:var(--font-mono);color:var(--muted)">BLT-2026-041</span>
+              </div>
+              <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px">Noise complaint</div>
+              <div style="font-size:10px;color:var(--muted);margin-bottom:10px">Maria Santos — neighbor</div>
+              <div class="meta-item" style="margin-bottom:8px">
+                <div class="meta-label">Assigned officer</div>
+                <div class="meta-value" style="color:var(--muted)">Unassigned</div>
+              </div>
+              <div class="meta-item" style="margin-bottom:10px">
+                <div class="meta-label">Hearing scheduled</div>
+                <div class="meta-value" style="color:var(--muted)">Not yet scheduled</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <div class="topbar-action" style="flex:1;justify-content:center;font-size:10px;height:26px">Assign officer</div>
+                <div class="topbar-action" style="flex:1;justify-content:center;font-size:10px;height:26px">Track case</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCREEN 5: COMMUNITY ENGAGEMENT ── -->
+<div class="divider"><div class="divider-line"></div><div class="divider-text">Screen 5 — Community engagement</div><div class="divider-line"></div></div>
+<div class="chrome">
+  <div class="chrome-bar">
+    <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+    <div class="url-bar">betina.gov.ph/community</div>
+  </div>
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div class="brand-logo">B.E.T.I.N.A.</div><div class="brand-sub">Officials Panel</div></div>
+      <div class="nav-section">
+        <div class="nav-section-label">Main</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/></svg></div>Dashboard</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 3h10M2 7h10M2 11h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Blotter management<span class="nav-badge">7</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1a6 6 0 100 12A6 6 0 007 1z" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Peace and order<span class="nav-badge">3</span></div>
+        <div class="nav-item active"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L8.8 5.2l4.2.6-3 3 .7 4.2L7 11l-3.7 2 .7-4.2-3-3 4.2-.6L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></div>Community engagement<span class="nav-badge">5</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10v8H2z" stroke="currentColor" stroke-width="1.2" rx="1"/><path d="M4 10v2h6v-2" stroke="currentColor" stroke-width="1.2"/></svg></div>Announcements</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Settings</div>
+      </div>
+      <div class="sidebar-footer"><div class="avatar">JD</div><div class="user-info"><div class="user-name">Juan Dela Cruz</div><div class="user-role">Barangay Admin</div></div></div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title">Community engagement — Resident feedback</div>
+        <div class="topbar-action">All status ▾</div>
+      </div>
+      <div class="content">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px">
+          <!-- Feedback list -->
+          <div class="card">
+            <div class="card-header"><span class="card-title">Feedback inbox</span><span style="font-size:10px;background:#dbeafe;color:#185FA5;padding:2px 8px;border-radius:8px">5 unread</span></div>
+            <div>
+              <div style="padding:10px 14px;border-bottom:0.5px solid var(--border);background:var(--accent-light);cursor:pointer">
+                <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+                  <span style="font-size:11px;font-weight:500;color:var(--color-text-primary)">Street lighting request</span>
+                  <span class="badge badge-new">New</span>
+                </div>
+                <div style="font-size:10px;color:var(--muted)">Anonymous · Apr 16 · Infrastructure</div>
+              </div>
+              <div style="padding:10px 14px;border-bottom:0.5px solid var(--border);cursor:pointer">
+                <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+                  <span style="font-size:11px;font-weight:500;color:var(--color-text-primary)">Garbage collection schedule</span>
+                  <span class="badge badge-new">New</span>
+                </div>
+                <div style="font-size:10px;color:var(--muted)">Mario B. · Apr 15 · Sanitation</div>
+              </div>
+              <div style="padding:10px 14px;border-bottom:0.5px solid var(--border);cursor:pointer">
+                <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+                  <span style="font-size:11px;font-weight:500;color:var(--color-text-primary)">Flooding concern near Purok 3</span>
+                  <span class="badge badge-new">New</span>
+                </div>
+                <div style="font-size:10px;color:var(--muted)">Anonymous · Apr 15 · Infrastructure</div>
+              </div>
+              <div style="padding:10px 14px;border-bottom:0.5px solid var(--border);cursor:pointer">
+                <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+                  <span style="font-size:11px;font-weight:500;color:var(--color-text-primary)">Request for senior citizen ID</span>
+                  <span class="badge badge-active">Responded</span>
+                </div>
+                <div style="font-size:10px;color:var(--muted)">Rosario L. · Apr 14 · Social services</div>
+              </div>
+              <div style="padding:10px 14px;cursor:pointer">
+                <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+                  <span style="font-size:11px;font-weight:500;color:var(--color-text-primary)">Complaint on stray dogs</span>
+                  <span class="badge badge-resolved">Resolved</span>
+                </div>
+                <div style="font-size:10px;color:var(--muted)">Anonymous · Apr 13 · Public safety</div>
+              </div>
+            </div>
+          </div>
+          <!-- Detail & Response panel -->
+          <div class="card">
+            <div class="card-header"><span class="card-title">Street lighting request</span><span class="badge badge-new">New</span></div>
+            <div style="padding:14px">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
+                <div class="meta-item"><div class="meta-label">Submitted by</div><div class="meta-value">Anonymous</div></div>
+                <div class="meta-item"><div class="meta-label">Category</div><div class="meta-value">Infrastructure</div></div>
+                <div class="meta-item"><div class="meta-label">Date</div><div class="meta-value">April 16, 2026</div></div>
+              </div>
+              <div style="background:var(--surface2);border-radius:var(--radius);padding:12px;font-size:11px;color:var(--color-text-primary);line-height:1.6;margin-bottom:14px">
+                The streetlights along Maharlika Avenue near the basketball court have been non-functional for two weeks now. This poses a safety risk for evening commuters and residents. Requesting immediate repair or replacement. Thank you.
+              </div>
+              <div style="font-size:11px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px">Official response / update</div>
+              <div style="height:80px;border:0.5px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:10px 12px;font-size:11px;color:var(--color-text-tertiary)">
+                Type your response to the resident here...
+              </div>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <div class="topbar-action" style="flex:1;justify-content:center">Mark as in-progress</div>
+                <div class="topbar-action primary" style="flex:1;justify-content:center">Submit response</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCREEN 6: ANNOUNCEMENTS ── -->
+<div class="divider"><div class="divider-line"></div><div class="divider-text">Screen 6 — Announcements</div><div class="divider-line"></div></div>
+<div class="chrome">
+  <div class="chrome-bar">
+    <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+    <div class="url-bar">betina.gov.ph/announcements</div>
+  </div>
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div class="brand-logo">B.E.T.I.N.A.</div><div class="brand-sub">Officials Panel</div></div>
+      <div class="nav-section">
+        <div class="nav-section-label">Main</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/></svg></div>Dashboard</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 3h10M2 7h10M2 11h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Blotter management<span class="nav-badge">7</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1a6 6 0 100 12A6 6 0 007 1z" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Peace and order<span class="nav-badge">3</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L8.8 5.2l4.2.6-3 3 .7 4.2L7 11l-3.7 2 .7-4.2-3-3 4.2-.6L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></div>Community engagement<span class="nav-badge">5</span></div>
+        <div class="nav-item active"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10v8H2z" stroke="currentColor" stroke-width="1.2" rx="1"/><path d="M4 10v2h6v-2" stroke="currentColor" stroke-width="1.2"/></svg></div>Announcements</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Settings</div>
+      </div>
+      <div class="sidebar-footer"><div class="avatar">JD</div><div class="user-info"><div class="user-name">Juan Dela Cruz</div><div class="user-role">Barangay Admin</div></div></div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title">Announcements</div>
+        <div class="topbar-action primary"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1v9M1 5.5h9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg> Create announcement</div>
+      </div>
+      <div class="content">
+        <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px">
+          <!-- Compose form -->
+          <div class="card">
+            <div class="card-header"><span class="card-title">Compose new announcement</span></div>
+            <div style="padding:14px">
+              <div class="form-row">
+                <div class="form-group"><div class="form-label">Announcement title</div><div class="input-placeholder">e.g. "Barangay Assembly — April 20"</div></div>
+                <div class="form-group"><div class="form-label">Category</div><div style="height:30px;border:0.5px solid var(--border);border-radius:var(--radius);background:var(--surface2);display:flex;align-items:center;padding:0 10px;font-size:11px;color:var(--color-text-primary)">General ▾</div></div>
+              </div>
+              <div class="form-group" style="margin-bottom:12px">
+                <div class="form-label">Announcement body</div>
+                <div style="height:100px;border:0.5px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:10px 12px;font-size:11px;color:var(--color-text-tertiary)">Write the full announcement content here. This will be visible to all residents in the B.E.T.I.N.A. resident application.</div>
+              </div>
+              <div class="form-row" style="margin-bottom:0">
+                <div class="form-group"><div class="form-label">Publish date & time</div><div class="input-placeholder">Now (immediate)</div></div>
+                <div class="form-group" style="justify-content:flex-end">
+                  <div style="display:flex;gap:8px;align-self:flex-end">
+                    <div class="topbar-action">Save draft</div>
+                    <div class="topbar-action primary">Publish now</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Preview -->
+              <div class="announce-preview">
+                <div class="announce-chip">Preview — resident view</div>
+                <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px">Barangay Assembly — April 20</div>
+                <div style="font-size:10px;color:var(--muted);margin-bottom:6px">General · Published by Juan Dela Cruz · Just now</div>
+                <div style="font-size:11px;color:var(--color-text-primary);line-height:1.6">This is a preview of how the announcement will appear to residents in the B.E.T.I.N.A. resident-facing application once published.</div>
+              </div>
+            </div>
+          </div>
+          <!-- Past announcements -->
+          <div class="card">
+            <div class="card-header"><span class="card-title">Published announcements</span><span class="card-link">View all</span></div>
+            <div>
+              <div style="padding:10px 14px;border-bottom:0.5px solid var(--border)">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div style="font-size:11px;font-weight:500;color:var(--color-text-primary)">Road closure notice — Purok 2</div>
+                  <span class="badge badge-active">Live</span>
+                </div>
+                <div style="font-size:9px;color:var(--muted);margin-top:2px">Apr 15 · Infrastructure</div>
+              </div>
+              <div style="padding:10px 14px;border-bottom:0.5px solid var(--border)">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div style="font-size:11px;font-weight:500;color:var(--color-text-primary)">Free medical mission — Apr 18</div>
+                  <span class="badge badge-active">Live</span>
+                </div>
+                <div style="font-size:9px;color:var(--muted);margin-top:2px">Apr 14 · Health & services</div>
+              </div>
+              <div style="padding:10px 14px;border-bottom:0.5px solid var(--border)">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div style="font-size:11px;font-weight:500;color:var(--color-text-primary)">Water interruption advisory</div>
+                  <span class="badge badge-closed">Archived</span>
+                </div>
+                <div style="font-size:9px;color:var(--muted);margin-top:2px">Apr 10 · Utilities</div>
+              </div>
+              <div style="padding:10px 14px">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div style="font-size:11px;font-weight:500;color:var(--color-text-primary)">Barangay tanod schedule update</div>
+                  <span class="badge badge-closed">Archived</span>
+                </div>
+                <div style="font-size:9px;color:var(--muted);margin-top:2px">Apr 5 · General</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCREEN 7: SETTINGS ── -->
+<div class="divider"><div class="divider-line"></div><div class="divider-text">Screen 7 — Settings (profile management)</div><div class="divider-line"></div></div>
+<div class="chrome">
+  <div class="chrome-bar">
+    <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+    <div class="url-bar">betina.gov.ph/settings</div>
+  </div>
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div class="brand-logo">B.E.T.I.N.A.</div><div class="brand-sub">Officials Panel</div></div>
+      <div class="nav-section">
+        <div class="nav-section-label">Main</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/></svg></div>Dashboard</div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 3h10M2 7h10M2 11h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Blotter management<span class="nav-badge">7</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1a6 6 0 100 12A6 6 0 007 1z" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Peace and order<span class="nav-badge">3</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L8.8 5.2l4.2.6-3 3 .7 4.2L7 11l-3.7 2 .7-4.2-3-3 4.2-.6L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></div>Community engagement<span class="nav-badge">5</span></div>
+        <div class="nav-item"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10v8H2z" stroke="currentColor" stroke-width="1.2" rx="1"/><path d="M4 10v2h6v-2" stroke="currentColor" stroke-width="1.2"/></svg></div>Announcements</div>
+        <div class="nav-item active"><div class="nav-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>Settings</div>
+      </div>
+      <div class="sidebar-footer"><div class="avatar">JD</div><div class="user-info"><div class="user-name">Juan Dela Cruz</div><div class="user-role">Barangay Admin</div></div></div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title">Settings</div>
+        <div class="topbar-action primary">Save changes</div>
+      </div>
+      <div class="content">
+        <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px">
+          <div>
+            <div class="card" style="margin-bottom:12px">
+              <div class="card-header"><span class="card-title">Profile information</span></div>
+              <div style="padding:14px">
+                <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+                  <div style="width:52px;height:52px;border-radius:50%;background:#1a3a5c;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:500;color:#fff;flex-shrink:0">JD</div>
+                  <div>
+                    <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Juan Dela Cruz</div>
+                    <div style="font-size:10px;color:var(--muted);margin-top:2px">Barangay Admin · B.E.T.I.N.A. System</div>
+                    <div style="font-size:10px;color:#2563b8;margin-top:4px;cursor:pointer">Change photo</div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><div class="form-label">First name</div><div class="input-placeholder">Juan</div></div>
+                  <div class="form-group"><div class="form-label">Last name</div><div class="input-placeholder">Dela Cruz</div></div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><div class="form-label">Email address</div><div class="input-placeholder">juan.delacruz@brgy.gov.ph</div></div>
+                  <div class="form-group"><div class="form-label">Mobile number</div><div class="input-placeholder">+63 917 123 4567</div></div>
+                </div>
+                <div class="form-row" style="margin-bottom:0">
+                  <div class="form-group"><div class="form-label">Designation / role</div><div style="height:30px;border:0.5px solid var(--border);border-radius:var(--radius);background:var(--surface2);display:flex;align-items:center;padding:0 10px;font-size:11px;color:var(--color-text-primary)">Barangay Admin ▾</div></div>
+                  <div class="form-group"><div class="form-label">Barangay</div><div class="input-placeholder">Brgy. B.E.T.I.N.A., Nasugbu</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">Change password</span></div>
+              <div style="padding:14px">
+                <div class="form-row">
+                  <div class="form-group"><div class="form-label">Current password</div><div class="input-placeholder" style="letter-spacing:2px;color:var(--color-text-tertiary)">••••••••</div></div>
+                  <div class="form-group"><div class="form-label">New password</div><div class="input-placeholder" style="color:var(--color-text-tertiary)">Enter new password</div></div>
+                </div>
+                <div style="width:50%">
+                  <div class="form-group"><div class="form-label">Confirm new password</div><div class="input-placeholder" style="color:var(--color-text-tertiary)">Re-enter new password</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Right column: preferences & session -->
+          <div>
+            <div class="card" style="margin-bottom:12px">
+              <div class="card-header"><span class="card-title">Notification preferences</span></div>
+              <div style="padding:14px;display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div><div style="font-size:11px;color:var(--color-text-primary)">New blotter entries</div><div style="font-size:9px;color:var(--muted)">Alert when a new blotter is filed</div></div>
+                  <div style="width:32px;height:18px;background:#1a3a5c;border-radius:9px;position:relative;flex-shrink:0"><div style="position:absolute;top:2px;right:2px;width:14px;height:14px;background:#fff;border-radius:50%"></div></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div><div style="font-size:11px;color:var(--color-text-primary)">Community feedback</div><div style="font-size:9px;color:var(--muted)">Alert on new resident feedback</div></div>
+                  <div style="width:32px;height:18px;background:#1a3a5c;border-radius:9px;position:relative;flex-shrink:0"><div style="position:absolute;top:2px;right:2px;width:14px;height:14px;background:#fff;border-radius:50%"></div></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div><div style="font-size:11px;color:var(--color-text-primary)">Hearing reminders</div><div style="font-size:9px;color:var(--muted)">24-hr reminder before hearings</div></div>
+                  <div style="width:32px;height:18px;background:var(--border);border-radius:9px;position:relative;flex-shrink:0"><div style="position:absolute;top:2px;left:2px;width:14px;height:14px;background:#fff;border-radius:50%"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">Account & session</span></div>
+              <div style="padding:14px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--border)">
+                  <span style="font-size:11px;color:var(--color-text-primary)">Last login</span>
+                  <span style="font-size:10px;color:var(--muted)">Apr 16, 2026 — 8:30 AM</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--border)">
+                  <span style="font-size:11px;color:var(--color-text-primary)">Active sessions</span>
+                  <span style="font-size:10px;color:var(--muted)">1 device</span>
+                </div>
+                <div style="padding-top:4px">
+                  <div style="display:flex;align-items:center;justify-content:center;height:28px;border:0.5px solid #f09595;border-radius:var(--radius);font-size:11px;color:#A32D2D;cursor:pointer">Sign out of all devices</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>
